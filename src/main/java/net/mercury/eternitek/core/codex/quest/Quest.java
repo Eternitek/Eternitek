@@ -24,7 +24,8 @@ public record Quest(
     ).apply(instance, Quest::new));
 
     public record Progress(
-            List<Objective<?>> objectives
+            Quest quest,
+            List<Objective.Progress<?>> objectives
     ) {
 
     }

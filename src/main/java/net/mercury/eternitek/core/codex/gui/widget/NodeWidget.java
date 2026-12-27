@@ -88,7 +88,7 @@ public class NodeWidget extends AbstractWidget {
                         .collect(Collectors.toList()),
                 mouseX, mouseY,
                 DefaultTooltipPositioner.INSTANCE,
-                EternitekCore.id("quest")
+                null
         );
     }
 
