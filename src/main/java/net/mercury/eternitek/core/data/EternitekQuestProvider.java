@@ -6,7 +6,9 @@ import net.mercury.eternitek.core.codex.quest.objective.type.MiningObjective;
 import net.mercury.eternitek.core.data.eternitek.QuestProvider;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BlockTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,16 +19,16 @@ public class EternitekQuestProvider extends QuestProvider {
     }
 
     @Override
-    protected void generateQuests(QuestBuilder builder) {
+    protected void generateQuests(QuestBuilder builder, HolderLookup.Provider registries) {
 
         builder.name("Test Quest")
                 .id(EternitekCore.id("test_quest"))
                 .description(Component.literal("Test Quest").withColor(0xFFA5AFB1))
-                .objective(new MiningObjective(
+                .objective(EternitekCore.id("mine_iron"), new MiningObjective(
                         10,
                         BlockPredicate.Builder
                                 .block()
-                                .of(lookup.lookupOrThrow(Registries.BLOCK), BlockTags.IRON_ORES).build()
+                                .of(registries.lookupOrThrow(Registries.BLOCK), BlockTags.IRON_ORES).build()
                 ));
 
         builder.build();
