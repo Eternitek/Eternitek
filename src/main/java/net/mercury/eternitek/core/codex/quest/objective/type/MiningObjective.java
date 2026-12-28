@@ -1,11 +1,13 @@
-package net.mercury.eternitek.core.codex.quest.objective;
+package net.mercury.eternitek.core.codex.quest.objective.type;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.mercury.eternitek.core.EternitekCore;
+import net.mercury.eternitek.core.codex.quest.objective.IntegerObjective;
+import net.mercury.eternitek.core.codex.quest.objective.event.BlockMined;
 import net.mercury.eternitek.core.registry.EternitekObjectives;
 import net.minecraft.advancements.criterion.BlockPredicate;
-import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 
 public record MiningObjective(int amount, BlockPredicate predicate) implements IntegerObjective {
 
@@ -15,19 +17,18 @@ public record MiningObjective(int amount, BlockPredicate predicate) implements I
     ).apply(instance, MiningObjective::new));
 
     @Override
-    public Integer getGoal() {
-        return this.amount;
-    }
-
-    @Override
-    public Type<?> getType() {
+    public Type<?> type() {
         return EternitekObjectives.MINING;
     }
 
     @Override
-    public boolean isValid(ObjectiveContext context) {
-        BlockInWorld block = context.block();
-        return block != null && predicate.matches(block);
+    public Integer goal() {
+        return this.amount;
+    }
+
+    @Override
+    public Integer fire(Integer current, Event event) {
+        return event instanceof BlockMined(var block) && predicate.matches(block) ? current + 1 : current;
     }
 
 }

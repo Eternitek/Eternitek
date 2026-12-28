@@ -1,6 +1,7 @@
 package net.mercury.eternitek.core.registry;
 
 import com.mojang.serialization.Lifecycle;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.mercury.eternitek.core.EternitekCore;
 import net.mercury.eternitek.core.codex.quest.Quest;
 import net.mercury.eternitek.core.codex.quest.objective.Objective;
@@ -20,14 +21,17 @@ import static net.mercury.eternitek.core.codex.quest.objective.Objective.Type;
 public class EternitekRegistries {
 
     public static final Map<Identifier, Tree> RESEARCH = new HashMap<>();
-    public static final Map<Identifier, Quest> QUEST = new HashMap<>();
     public static final Map<Identifier, Multiblock> MULTIBLOCK = new HashMap<>();
+
+    public static final ResourceKey<Registry<Quest>> QUEST_KEY = key("quest");
 
     public static final Registry<Type<?>> OBJECTIVE = new MappedRegistry<>(
             key("objectives"), Lifecycle.stable()
     );
 
     public static void register() {
+
+        DynamicRegistries.registerSynced(QUEST_KEY, Quest.CODEC);
 
     }
 

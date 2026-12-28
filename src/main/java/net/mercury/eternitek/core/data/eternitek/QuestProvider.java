@@ -3,12 +3,15 @@ package net.mercury.eternitek.core.data.eternitek;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.mercury.eternitek.core.codex.quest.Quest;
 import net.mercury.eternitek.core.codex.quest.objective.Objective;
+import net.mercury.eternitek.core.registry.EternitekRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -18,27 +21,21 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-public abstract class QuestProvider extends FabricCodecDataProvider<Quest> {
+public abstract class QuestProvider extends FabricDynamicRegistryProvider {
 
     private final Map<Identifier, Quest> toRegister;
 
     protected QuestProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(
-                output,
-                registries,
-                PackOutput.Target.DATA_PACK,
-                "quest",
-                Quest.CODEC
-        );
+        super(output, registries);
         this.toRegister = new HashMap<>();
     }
 
     @Override
-    protected void configure(BiConsumer<Identifier, Quest> provider, HolderLookup.Provider lookup) {
+    protected void configure(HolderLookup.Provider registries, Entries entries) {
         QuestBuilder builder = new QuestBuilder(this);
-        generateQuests(builder, lookup);
+        generateQuests(builder, registries);
         for (Identifier id : toRegister.keySet()) {
-            provider.accept(id, toRegister.get(id));
+            entries.add(ResourceKey.create(EternitekRegistries.QUEST_KEY, id), toRegister.get(id));
         }
     }
 
@@ -46,21 +43,21 @@ public abstract class QuestProvider extends FabricCodecDataProvider<Quest> {
         this.toRegister.put(id, quest);
     }
 
-    protected abstract void generateQuests(QuestBuilder builder, HolderLookup.Provider lookup);
+    protected abstract void generateQuests(QuestBuilder builder, HolderLookup.Provider registries);
 
     protected static class QuestBuilder {
 
         private Identifier id;
         private Component name;
         private List<Component> description;
-        private List<Objective<?>> objectives;
+        private Map<Identifier, Objective<?>> objectives;
 
         private final QuestProvider parent;
 
         public QuestBuilder(QuestProvider parent) {
             this.parent = parent;
             this.description = new ArrayList<>();
-            this.objectives = new ArrayList<>();
+            this.objectives = new HashMap<>();
         }
 
         public QuestBuilder id(Identifier id) {
@@ -93,8 +90,8 @@ public abstract class QuestProvider extends FabricCodecDataProvider<Quest> {
             return this;
         }
 
-        public QuestBuilder objective(Objective<?> objective) {
-            this.objectives.add(objective);
+        public QuestBuilder objective(Identifier id, Objective<?> objective) {
+            this.objectives.put(id, objective);
             return this;
         }
 
@@ -104,7 +101,7 @@ public abstract class QuestProvider extends FabricCodecDataProvider<Quest> {
             this.id = null;
             this.name = null;
             this.description = new ArrayList<>();
-            this.objectives = new ArrayList<>();
+            this.objectives = new HashMap<>();
             return this;
         }
 

@@ -1,24 +1,22 @@
 package net.mercury.eternitek.core.codex.quest.objective;
 
+import com.mojang.serialization.Codec;
+
 public interface IntegerObjective extends Objective<Integer> {
 
     @Override
-    Integer getGoal();
+    default Codec<Integer> progressCodec() {
+        return Codec.INT;
+    }
 
-    abstract class Progress implements Objective.Progress<Integer> {
+    @Override
+    default Integer initial() {
+        return 0;
+    }
 
-        private int value = 0;
-
-        @Override
-        public void advance() {
-            value++;
-        }
-
-        @Override
-        public boolean isCompleted() {
-            return value >= getObjective().getGoal();
-        }
-
+    @Override
+    default boolean isComplete(Integer progress) {
+        return progress >= goal();
     }
 
 }
