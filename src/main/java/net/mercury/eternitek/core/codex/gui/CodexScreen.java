@@ -93,9 +93,6 @@ public class CodexScreen extends Screen {
             node.extractTooltipRenderState(graphics, mouseX, mouseY, a);
         }
 
-        QuestWidget quest = new QuestWidget(Component.empty());
-        quest.extractRenderState(graphics, mouseX, mouseY, a);
-
     }
 
     @Override
