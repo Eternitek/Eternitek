@@ -31,6 +31,7 @@ public class EternitekCore implements ModInitializer {
 		EternitekCommands.register();
 		EternitekItems.register();
 		EternitekObjectives.register();
+		EternitekSounds.register();
 
 		LOGGER.info("Successfully initialized");
 

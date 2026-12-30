@@ -27,13 +27,7 @@ public class NodeWidget extends AbstractWidget {
     private int offY;
 
     public NodeWidget(Node node) {
-        super(
-                node.position().x - 11,
-                node.position().y - 11,
-                22,
-                22,
-                node.tooltip().getFirst()
-        );
+        super(node.position().x - 12, node.position().y - 14, 24, 26, node.tooltip().getFirst());
         this.node = node;
         this.offX = 0;
         this.offY = 0;
@@ -50,34 +44,21 @@ public class NodeWidget extends AbstractWidget {
         int x = getX() + this.offX;
         int y = getY() + this.offY;
 
-        graphics.fill(
-                x,
-                y,
-                x + this.width,
-                y + this.height,
-                Color.WHITE.getRGB()
+        graphics.blitSprite(
+                RenderPipelines.GUI_TEXTURED,
+                EternitekCore.id("raised_box"),
+                x, y,
+                24, 26
         );
 
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 this.node.icon(),
-                x + 3, y + 3,
+                x + 4, y + 4,
                 0, 0,
                 16, 16,
                 16, 16
         );
-
-        if (isMouseOver(mouseX, mouseY)) {
-
-            graphics.outline(
-                    x - 2,
-                    y - 2,
-                    this.width + 4,
-                    this.height + 4,
-                    Color.WHITE.getRGB()
-            );
-
-        }
 
     }
 
@@ -97,10 +78,10 @@ public class NodeWidget extends AbstractWidget {
 
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
-        int x = getX() + this.offX;
-        int y = getY() + this.offY;
-        return (x <= mouseX && mouseX <= (x + this.width)) &&
-                (y <= mouseY && mouseY <= (y + this.height));
+        int x = getX() + offX;
+        int y = getY() + offY;
+        return (x <= mouseX && mouseX <= (x + width)) &&
+                (y <= mouseY && mouseY <= (y + height));
     }
 
     @Override

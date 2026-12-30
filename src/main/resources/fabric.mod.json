@@ -7,7 +7,7 @@
 	"authors": [
 		"Mercury"
 	],
-	"license": "CC0-1.0",
+	"license": "GNU LGPL v3.0",
 	"icon": "assets/eternitek/icon.png",
 	"environment": "*",
 	"entrypoints": {
