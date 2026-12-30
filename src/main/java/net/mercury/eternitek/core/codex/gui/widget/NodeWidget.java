@@ -2,6 +2,7 @@ package net.mercury.eternitek.core.codex.gui.widget;
 
 import net.mercury.eternitek.core.EternitekCore;
 import net.mercury.eternitek.core.codex.research.Node;
+import net.mercury.eternitek.core.registry.EternitekSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -9,6 +10,8 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -98,6 +101,11 @@ public class NodeWidget extends AbstractWidget {
         int y = getY() + this.offY;
         return (x <= mouseX && mouseX <= (x + this.width)) &&
                 (y <= mouseY && mouseY <= (y + this.height));
+    }
+
+    @Override
+    public void playDownSound(SoundManager soundManager) {
+        soundManager.play(SimpleSoundInstance.forUI(EternitekSounds.BUTTON_PRESS, 1.0F));
     }
 
     @Override

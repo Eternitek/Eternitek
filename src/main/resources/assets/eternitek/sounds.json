@@ -1,0 +1,6 @@
+{
+  "button_press": {
+    "subtitle": "sound.eternitek.button_press",
+    "sounds": [ "eternitek:button_press" ]
+  }
+}
