@@ -41,6 +41,18 @@ public class QuestsComponent implements AutoSyncedComponent, RespawnableComponen
         EternitekComponents.QUESTS.sync(player);
     }
 
+    public void clearActive() {
+        active.clear();
+    }
+
+    public void clearCompleted() {
+        completed.clear();
+    }
+
+    public Map<Identifier, Map<Identifier, Dynamic<?>>> getActive() {
+        return Map.copyOf(active);
+    }
+
     public void fireEvent(Objective.Event event) {
 
         DynamicOps<Tag> ops = player.registryAccess().createSerializationContext(NbtOps.INSTANCE);

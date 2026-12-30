@@ -96,7 +96,7 @@ public abstract class QuestProvider extends FabricDynamicRegistryProvider {
         }
 
         public QuestBuilder build() {
-            Quest result = new Quest(this.id, this.name, this.description, this.objectives);
+            Quest result = new Quest(this.name, this.description, this.objectives);
             this.parent.register(this.id, result);
             this.id = null;
             this.name = null;

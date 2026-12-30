@@ -1,0 +1,20 @@
+{
+  "description": [],
+  "name": "Small Forge",
+  "objectives": {
+    "eternitek:mine_iron": {
+      "amount": 150,
+      "objective": "eternitek:mining",
+      "predicate": {
+        "blocks": "#minecraft:iron_ores"
+      }
+    },
+    "eternitek:smelt_metals": {
+      "amount": 80,
+      "objective": "eternitek:obtain",
+      "predicate": {
+        "items": "minecraft:iron_ingot"
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.mercury.eternitek.core.codex.quest.Quest;
 import net.mercury.eternitek.core.codex.quest.objective.Objective;
 import net.mercury.eternitek.core.command.suggestion.QuestSuggestionProvider;
+import net.mercury.eternitek.core.component.QuestsComponent;
 import net.mercury.eternitek.core.registry.EternitekComponents;
 import net.mercury.eternitek.core.registry.EternitekRegistries;
 import net.minecraft.commands.CommandBuildContext;
@@ -34,6 +35,11 @@ public class QuestCommand {
                         .then(Commands.literal("list").executes(QuestCommand::list))
                         .then(Commands.literal("start")
                                 .then(Commands.argument("quest", IdentifierArgument.id()).suggests(new QuestSuggestionProvider()).executes(QuestCommand::start)))
+                        .then(Commands.literal("clear")
+                                .then(Commands.literal("active").executes(QuestCommand::clearActive))
+                                .then(Commands.literal("completed").executes(QuestCommand::clearCompleted)))
+                        .then(Commands.literal("progress")
+                                .then(Commands.argument("quest", IdentifierArgument.id()).suggests(new QuestSuggestionProvider()).executes(QuestCommand::progress)))
         );
 
     }
@@ -50,7 +56,7 @@ public class QuestCommand {
         Registry<Quest> registry = optional.get();
         for (Quest quest : registry) {
 
-            Identifier id = quest.id();
+            Identifier id = registry.getKey(quest);
             Component name = quest.name();
             List<Component> description = quest.description();
             Map<Identifier, Objective<?>> objectives = quest.objectives();
@@ -71,6 +77,29 @@ public class QuestCommand {
         if (!context.getSource().isPlayer()) return -1;
         Identifier quest = context.getArgument("quest", Identifier.class);
         EternitekComponents.QUESTS.get(context.getSource().getPlayer()).startQuest(quest);
+        return 1;
+    }
+
+    public static int clearActive(CommandContext<CommandSourceStack> context) {
+        if (!context.getSource().isPlayer()) return -1;
+        EternitekComponents.QUESTS.get(context.getSource().getPlayer()).clearActive();
+        return 1;
+    }
+
+    public static int clearCompleted(CommandContext<CommandSourceStack> context) {
+        if (!context.getSource().isPlayer()) return -1;
+        EternitekComponents.QUESTS.get(context.getSource().getPlayer()).clearCompleted();
+        return 1;
+    }
+
+    public static int progress(CommandContext<CommandSourceStack> context) {
+        if (!context.getSource().isPlayer()) return -1;
+        Identifier quest = context.getArgument("quest", Identifier.class);
+        QuestsComponent component = EternitekComponents.QUESTS.get(context.getSource().getPlayer());
+        if (!component.getActive().containsKey(quest)) return -1;
+
+        
+
         return 1;
     }
 

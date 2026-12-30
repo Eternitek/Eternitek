@@ -25,7 +25,7 @@ public class QuestSuggestionProvider implements SuggestionProvider<CommandSource
 
         Registry<Quest> registry = optional.get();
         for (Quest quest : registry) {
-            builder.suggest(quest.id().toString());
+            builder.suggest(registry.getKey(quest).toString());
         }
 
         return builder.buildFuture();

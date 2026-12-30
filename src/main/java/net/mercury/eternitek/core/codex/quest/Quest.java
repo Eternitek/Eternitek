@@ -13,14 +13,12 @@ import java.util.List;
 import java.util.Map;
 
 public record Quest(
-        Identifier id,
         Component name,
         List<Component> description,
         Map<Identifier, Objective<?>> objectives
 ) {
 
     public static final Codec<Quest> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Identifier.CODEC.fieldOf("id").forGetter(Quest::id),
             ComponentSerialization.CODEC.fieldOf("name").forGetter(Quest::name),
             ComponentSerialization.CODEC.listOf().fieldOf("description").forGetter(Quest::description),
             ExtraCodecs.strictUnboundedMap(Identifier.CODEC, Objective.CODEC).fieldOf("objectives").forGetter(Quest::objectives)
