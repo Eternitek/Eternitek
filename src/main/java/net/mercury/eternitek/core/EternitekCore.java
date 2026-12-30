@@ -4,7 +4,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.mercury.eternitek.core.registry.*;
 import net.mercury.eternitek.core.resource.MultiblockResourceListener;
-import net.mercury.eternitek.core.resource.ResearchResourceListener;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -26,7 +25,6 @@ public class EternitekCore implements ModInitializer {
 
 		ResourceLoader loader = ResourceLoader.get(PackType.SERVER_DATA);
 		loader.registerReloadListener(id("multiblock"), new MultiblockResourceListener());
-		loader.registerReloadListener(id("research"), new ResearchResourceListener());
 
 		EternitekBlocks.register();
 		EternitekCallbacks.register();

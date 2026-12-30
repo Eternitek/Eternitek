@@ -24,6 +24,7 @@ public class EternitekRegistries {
     public static final Map<Identifier, Multiblock> MULTIBLOCK = new HashMap<>();
 
     public static final ResourceKey<Registry<Quest>> QUEST_KEY = key("quest");
+    public static final ResourceKey<Registry<Tree>> RESEARCH_KEY = key("research");
 
     public static final Registry<Type<?>> OBJECTIVE = new MappedRegistry<>(
             key("objectives"), Lifecycle.stable()
@@ -32,6 +33,7 @@ public class EternitekRegistries {
     public static void register() {
 
         DynamicRegistries.registerSynced(QUEST_KEY, Quest.CODEC);
+        DynamicRegistries.registerSynced(RESEARCH_KEY, Tree.CODEC);
 
     }
 

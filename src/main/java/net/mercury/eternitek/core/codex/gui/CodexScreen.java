@@ -1,6 +1,7 @@
 package net.mercury.eternitek.core.codex.gui;
 
 import com.mojang.blaze3d.platform.Window;
+import net.mercury.eternitek.core.EternitekCore;
 import net.mercury.eternitek.core.codex.gui.widget.NodeWidget;
 import net.mercury.eternitek.core.codex.gui.widget.QuestWidget;
 import net.mercury.eternitek.core.codex.research.Node;
@@ -12,11 +13,17 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import org.joml.Matrix3x2fStack;
 import org.joml.Vector2i;
 
+import javax.swing.text.html.Option;
+import java.awt.*;
+import java.lang.ref.Reference;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -33,12 +40,18 @@ public class CodexScreen extends Screen {
 
         super(Component.empty());
         Window window = Minecraft.getInstance().getWindow();
-        this.offX = window.getGuiScaledWidth() / 2;
-        this.offY = window.getGuiScaledHeight() / 2;
+        offX = window.getGuiScaledWidth() / 2;
+        offY = window.getGuiScaledHeight() / 2;
 
-        this.tree = EternitekRegistries.RESEARCH.getOrDefault(id, new Tree(id.toString(), id, Map.of()));
-        this.nodes = this.tree
-                .nodes()
+        Optional<Holder.Reference<Tree>> ref = minecraft.player.registryAccess().get(ResourceKey.create(EternitekRegistries.RESEARCH_KEY, id));
+        if (ref.isEmpty()) {
+            tree = new Tree(id.toString(), id, Map.of());
+            nodes = List.of();
+            return;
+        }
+
+        tree = ref.get().value();
+        nodes = tree.nodes()
                 .values()
                 .stream()
                 .map(NodeWidget::new)
@@ -49,13 +62,13 @@ public class CodexScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 
-        graphics.fill(0, 0, this.width, this.height, 0xAA000000);
+        graphics.fill(0, 0, width, height, 0xFF404252);
 
         Matrix3x2fStack matrices = graphics.pose();
 
         matrices.pushMatrix();
 
-        matrices.translate(this.offX, this.offY);
+        matrices.translate(offX, offY);
 
         for (NodeWidget widget : this.nodes) {
 
@@ -69,13 +82,10 @@ public class CodexScreen extends Screen {
                 Vector2i start = parent.position();
                 Vector2i end = child.position();
 
-                RenderHelper.pixelLine(
+                RenderHelper.nodeLine(
                         graphics,
-                        start.x(),
-                        start.y(),
-                        end.x(),
-                        end.y(),
-                        0xFFFFFFFF
+                        start, end,
+                        0xFF777986
                 );
 
             }
@@ -85,7 +95,7 @@ public class CodexScreen extends Screen {
         matrices.popMatrix();
 
         for (NodeWidget node : this.nodes) {
-            node.updateOffset(this.offX, this.offY);
+            node.updateOffset(offX, offY);
             node.extractRenderState(graphics, mouseX, mouseY, a);
         }
 
@@ -100,8 +110,8 @@ public class CodexScreen extends Screen {
 
         if (event.button() != 0) return super.mouseDragged(event, dx, dy);
 
-        this.offX += (int) dx;
-        this.offY += (int) dy;
+        offX += (int) dx;
+        offY += (int) dy;
 
         return super.mouseDragged(event, dx, dy);
 
